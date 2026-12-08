@@ -1,0 +1,25 @@
+# Private recordings, annotations, manifests, features and trained artifacts
+/data/
+/participants/
+/EMPATHY -- Data Collection*.zip
+/results/
+/models/
+*.boris
+*.eaf
+*.csv
+*.tsv
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.avi
+*.wav
+*.flac
+*.m4a
+*.parquet
+*.joblib
+*.npz
+
+.venv/
+__pycache__/
+*.py[cod]
