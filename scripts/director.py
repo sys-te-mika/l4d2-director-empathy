@@ -1,4 +1,4 @@
-"""Run the EMPATHY Director against a local mutation or a simulation."""
+"""Run the Temper Director against a local mutation or a simulation."""
 import argparse
 import json
 import math
@@ -51,7 +51,7 @@ class Policy:
 class Game:
     def __init__(self, content):
         if not (content/"scripts/vscripts/empathy_director.nut").is_file():
-            raise ValueError("Install the EMPATHY mutation in the specified content directory first")
+            raise ValueError("Install the Temper mutation in the specified content directory first")
         self.folder = content/"ems"
         self.folder.mkdir(exist_ok=True)
         self.session = uuid.uuid4().hex[:12]
@@ -152,7 +152,7 @@ def main(args):
             rows.close()
     print(f"Log {path}",flush=True)
     if sink and not acknowledged:
-        raise SystemExit("Commands written. No acknowledgement from a running EMPATHY mutation.")
+        raise SystemExit("Commands written. No acknowledgement from a running Temper mutation.")
 
 
 if __name__=="__main__":

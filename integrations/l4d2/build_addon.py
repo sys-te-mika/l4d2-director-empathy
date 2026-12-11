@@ -1,4 +1,4 @@
-"""Build a self-contained Valve VPK v1 add-on for the EMPATHY Director."""
+"""Build a self-contained Valve VPK v1 add-on for the Temper Director."""
 import argparse
 import struct
 import zlib
@@ -8,7 +8,7 @@ from menu_resource import main_menu
 from menu_ui import flyout, main_menu_controls
 
 ROOT = Path(__file__).resolve().parent
-ADDONINFO = (b'"AddonInfo"\n{\n "addonSteamAppID" "550"\n "addontitle" "EMPATHY Director"\n'
+ADDONINFO = (b'"AddonInfo"\n{\n "addonSteamAppID" "550"\n "addontitle" "Temper Director"\n'
              b' "addonversion" "2"\n "addonContent_Script" "1"\n "addonDescription"'
              b' "Local affect-aware Director mutation with a main-menu setup entry."\n}\n')
 

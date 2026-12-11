@@ -1,6 +1,6 @@
 @echo off
-rem Starts the EMPATHY companion in the background (no window). The L4D2 main menus
-rem EMPATHY Director screen shows whether it is connected. It exits when the game closes.
+rem Starts the Temper companion in the background (no window). The L4D2 main menus
+rem Temper Director screen shows whether it is connected. It exits when the game closes.
 setlocal
 cd /d "%~dp0"
 if not exist ".venv\Scripts\pythonw.exe" (

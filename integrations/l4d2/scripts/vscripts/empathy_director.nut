@@ -38,9 +38,9 @@ function SetAction(action)
     }
     if (action == "taunt") Taunt(("selected" in this) ? personalities[selected] : "sadistic")
     if (action == "pressure" || action == "extreme_pressure")
-        try { PressurePulse() } catch (e) { printl("[EMPATHY] pressure pulse: " + e) }
+        try { PressurePulse() } catch (e) { printl("[Temper] pressure pulse: " + e) }
     currentAction = action
-    printl("[EMPATHY] " + action)
+    printl("[Temper] " + action)
 }
 
 function CapStatus()
@@ -51,7 +51,7 @@ function CapStatus()
 
 function OnActivate()
 {
-    printl("[EMPATHY] mutation activated")
+    printl("[Temper] mutation activated")
     local timer = SpawnEntityFromTable("info_target", {targetname="empathy_director_timer"})
     timer.ValidateScriptScope()
     // Think every tick: input is sampled each time, file polling stays at 0.25 s.
@@ -64,7 +64,7 @@ function PollDirector()
     local now = Time()
     if (now - lastPoll < 0.25) return
     lastPoll = now
-    try { HarshTick(now) } catch (e) { printl("[EMPATHY] pressure: " + e) }
+    try { HarshTick(now) } catch (e) { printl("[Temper] pressure: " + e) }
     if (MenuTick(now)) return
     local raw = FileToString("empathy_director_command.txt")
     local packet = raw == null ? "" : strip(raw)

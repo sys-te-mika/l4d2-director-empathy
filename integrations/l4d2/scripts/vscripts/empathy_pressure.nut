@@ -74,7 +74,7 @@ function ApplyPacing(p)
     harshApplied = p
     if (p != null)
         foreach (key, value in harshPacing[p]) SessionOptions[key] <- value
-    printl("[EMPATHY] pacing " + (p == null ? "stock" : p))
+    printl("[Temper] pacing " + (p == null ? "stock" : p))
 }
 
 // Removes supply spawns. The first sweep of a chapter also removes loose supplies lying around
@@ -115,7 +115,7 @@ function SweepSupplies(first)
         cabinets.append({ ent = c, seq = seq, opened = false,
                           opener = null, cleanUntil = 0.0 })
     }
-    printl("[EMPATHY] supplies removed: " + removed + ", cabinets emptied: " + cabinets.len())
+    printl("[Temper] supplies removed: " + removed + ", cabinets emptied: " + cabinets.len())
     return removed
 }
 
@@ -213,7 +213,7 @@ function GiftTick(p, now)
         if (item == null) return
         gift = { ent = item, who = s, time = now }
         giftReady[id] <- now + 120
-        printl("[EMPATHY] gift " + kind + " for " + s.GetPlayerName())
+        printl("[Temper] gift " + kind + " for " + s.GetPlayerName())
         TauntAbout(p, "gift", s.GetPlayerName())
         return
     }
@@ -234,7 +234,7 @@ function HarshTick(now)
         EmptySpotTick(p, now)
         if (Director.HasAnySurvivorLeftSafeArea()) GiftTick(p, now)
     }
-    catch (e) { printl("[EMPATHY] pressure tick: " + e) }
+    catch (e) { printl("[Temper] pressure tick: " + e) }
 }
 
 // A live pressure pulse just started: bring the next horde forward, or on Extreme a special.

@@ -2,7 +2,7 @@
 {
     "base" "coop"
     "maxplayers" "4"
-    "DisplayTitle" "EMPATHY Device Setup"
+    "DisplayTitle" "Temper Device Setup"
     "Description" "Local affect-aware Director demonstration"
     "Author" "EMPATHY"
 }

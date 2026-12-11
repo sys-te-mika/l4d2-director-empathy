@@ -1,4 +1,4 @@
-"""Build and install the EMPATHY Director add-on with its native main-menu setup screen.
+"""Build and install the Temper Director add-on with its native main-menu setup screen.
 
 Run with the game closed. Only files named empathy_* are written; any differing existing copy is
 backed up first. addonlist.txt, Workshop add-ons and the player's configs are never touched.
@@ -37,7 +37,7 @@ def main():
     args = parser.parse_args()
     content = find_game(args.content)
     devices = json.loads(args.devices.read_text()) if args.devices else enumerate_devices()
-    launcher = str(REPO/"Start EMPATHY Host.cmd")
+    launcher = str(REPO/"Start Temper Host.cmd")
     vpk = REPO/"results/director/empathy_director.vpk"
     write_vpk(collect(content.parent, devices, launcher), vpk)
     print(f"Built {vpk}")

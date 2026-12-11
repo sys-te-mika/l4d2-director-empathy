@@ -123,7 +123,7 @@ function Taunt(personality)
     }
     catch (e)
     {
-        printl("[EMPATHY] taunt fallback: " + e)
+        printl("[Temper] taunt fallback: " + e)
         ClientPrint(null, 3, "\x04Director: \x01The horde likes a rematch.")
     }
 }
@@ -133,6 +133,6 @@ function TauntAbout(personality, situation, name)
 {
     if (Time() - tauntLast < EMP_TAUNT_GAP) return false
     try { TauntSay(personality, situation, name); return true }
-    catch (e) { printl("[EMPATHY] event taunt failed: " + e) }
+    catch (e) { printl("[Temper] event taunt failed: " + e) }
     return false
 }

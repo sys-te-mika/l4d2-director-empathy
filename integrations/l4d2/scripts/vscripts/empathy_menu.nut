@@ -1,4 +1,4 @@
-// Host panel for the EMPATHY Director. Only the listen-server host can use it.
+// Host panel for the Temper Director. Only the listen-server host can use it.
 personalities <- ["neutral", "merciful", "sadistic", "extreme"]
 titles <- {neutral = "Neutral", merciful = "Merciful", sadistic = "Sadistic", extreme = "Extreme Sadistic"}
 selected <- 0
@@ -32,7 +32,7 @@ const EMP_IN_RELOAD = 8192
 function Rows()
 {
     if (inSetup) return ["Test camera + microphone (20 s)", "Stop test (devices off)",
-                         "Personality: " + titles[personalities[selected]], "Start EMPATHY mutation"]
+                         "Personality: " + titles[personalities[selected]], "Start Temper mutation"]
     return ["Enable live Director", "Stop live Director (devices off)",
             "Personality: " + titles[personalities[selected]], "Close panel"]
 }
@@ -55,8 +55,8 @@ function LoadPersonality(host)
     }
     if (value != null && personalities.find(value) != null) selected = personalities.find(value)
     personalityLoaded = true
-    printl("[EMPATHY] personality " + personalities[selected])
-    ClientPrint(host, 3, "EMPATHY Director personality: " + titles[personalities[selected]] +
+    printl("[Temper] personality " + personalities[selected])
+    ClientPrint(host, 3, "Temper Director personality: " + titles[personalities[selected]] +
         (inSetup ? ". Reload: next row, Use: select." :
                    ". Hold Crouch and tap Reload to open the host panel."))
 }
@@ -80,12 +80,12 @@ function Activate(row, now, host)
     if (row == 0)
     {
         if (inSetup) { Request("test"); testUntil = now + 20 }
-        else { Request("live"); ClientPrint(host, 3, "EMPATHY live Director requested (" + titles[personalities[selected]] + ").") }
+        else { Request("live"); ClientPrint(host, 3, "Temper live Director requested (" + titles[personalities[selected]] + ").") }
     }
     else if (row == 1)
     {
         Request("off")
-        if (!inSetup) ClientPrint(host, 3, "EMPATHY live Director stopped. Camera and microphone released.")
+        if (!inSetup) ClientPrint(host, 3, "Temper live Director stopped. Camera and microphone released.")
     }
     else if (row == 2)
     {
@@ -125,7 +125,7 @@ function InputTick(now)
 function DeviceLines()
 {
     if (!companionSeen || Time() - replyTime > 3)
-        return "Companion: OFFLINE - double-click 'Start EMPATHY Host' on this PC"
+        return "Companion: OFFLINE - double-click 'Start Temper Host' on this PC"
     if (requestMode == "off") return "Companion: connected   Camera + mic: off"
     local camText = {off = "off", opening = "opening...", unavailable = "UNAVAILABLE",
                      noface = "on, no face detected", face = "on, face detected"}
@@ -171,7 +171,7 @@ function MenuTick(now)
                 if (f[6] == "1")
                 {
                     Request("live")
-                    ClientPrint(host, 3, "EMPATHY live Director resumed (" + titles[personalities[selected]] +
+                    ClientPrint(host, 3, "Temper live Director resumed (" + titles[personalities[selected]] +
                         "). Hold Crouch and tap Reload to stop it.")
                 }
                 else requestMode = "off"
@@ -192,7 +192,7 @@ function MenuTick(now)
     {
         lastDraw = now
         local rows = Rows()
-        ClientPrint(host, 4, "EMPATHY host panel   Reload: next   Use: select" + (inSetup ? "" : "   Crouch+Reload: close") +
+        ClientPrint(host, 4, "Temper host panel   Reload: next   Use: select" + (inSetup ? "" : "   Crouch+Reload: close") +
             "\n> " + rows[menuRow] + "\nDirector: " + titles[personalities[selected]] +
             "   Live: " + (requestMode == "live" ? "ON" : "off") + "\n" + DeviceLines())
     }
@@ -212,7 +212,7 @@ function UpdateHud()
             HUDSetLayout(EmpathyHud)
             HUDPlace(HUD_RIGHT_TOP, 0.55, 0.01, 0.44, 0.045)
         }
-        EmpathyHud.Fields.director.dataval = "EMPATHY Director: " + titles[personalities[selected]] +
+        EmpathyHud.Fields.director.dataval = "Temper Director: " + titles[personalities[selected]] +
             (inSetup ? " (setup room)" : requestMode == "live" ? " - live" : requestMode == "new" ? "" : " - live off")
     }
     catch (e) {}

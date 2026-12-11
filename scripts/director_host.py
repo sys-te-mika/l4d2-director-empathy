@@ -1,4 +1,4 @@
-"""EMPATHY companion for Left 4 Dead 2.
+"""Temper companion for Left 4 Dead 2.
 
 Bridges the native main-menu setup screen and the empathy_director mutation to local
 capture. Devices stay closed until the host selects Test or Enable live Director.
@@ -171,7 +171,7 @@ def _put(queue, item):
 
 class Preview:
     """Small always-on-top window shown only during a device test. Frames are never stored."""
-    NAME = "EMPATHY camera test - not recorded"
+    NAME = "Temper camera test - not recorded"
 
     def __init__(self, enabled):
         self.enabled, self.created, self.dismissed = enabled, False, False
@@ -686,7 +686,7 @@ class Companion:
         self.write_menu(loop=running and now < self.menu_loop_until)
 
     def run(self, exit_with_game=True):
-        self.log(f"EMPATHY companion ready for {self.content}. Devices stay off until you select Test or "
+        self.log(f"Temper companion ready for {self.content}. Devices stay off until you select Test or "
                  "Enable live Director.")
         last_check, running = 0.0, False
         try:
@@ -742,7 +742,7 @@ def main(argv=None):
     try:
         lock.bind(("127.0.0.1", LOCK_PORT))
     except OSError:
-        print("The EMPATHY companion is already running.")
+        print("The Temper companion is already running.")
         return
     logfile = ROOT/"results/director/companion.log" if sys.executable.lower().endswith("pythonw.exe") else None
     if logfile:

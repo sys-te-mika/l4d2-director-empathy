@@ -1,4 +1,4 @@
-# Builds and installs the EMPATHY Director add-on. Close Left 4 Dead 2 first.
+# Builds and installs the Temper Director add-on. Close Left 4 Dead 2 first.
 # Optional: -GameDir <left4dead2 folder>; otherwise the Steam library is searched.
 param([string]$GameDir)
 $ErrorActionPreference = "Stop"

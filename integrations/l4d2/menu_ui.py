@@ -1,4 +1,4 @@
-"""Native main-menu entry and pre-match settings fly-out for the EMPATHY Director.
+"""Native main-menu entry and pre-match settings fly-out for the Temper Director.
 
 What the installed L4D2 front end can do (verified in the running game, see README):
  * a main-menu button can open a custom FlyoutMenu loaded from our res file;
@@ -72,7 +72,7 @@ def flyout(devices, launcher):
                              "paintbackground": 1, "paintborder": 1}))
     # Column A: live status, devices.
     add(header("LblStatus", COL_A+4, y, WIDE_A, "LIVE STATUS")); y += 15
-    for name, text, cvar in [("Companion", "EMPATHY companion connected", "empathy_ok"),
+    for name, text, cvar in [("Companion", "Temper companion connected", "empathy_ok"),
                              ("Testing", "Device test running", "empathy_testing"),
                              ("CamOn", "Camera opened", "empathy_cam_on"),
                              ("CamFail", "Camera unavailable", "empathy_cam_fail"),
@@ -119,7 +119,7 @@ def flyout(devices, launcher):
                "#echo EMPATHY_CMD test;condump", "Opens the selected camera and microphone for 30 seconds")); y += ROW
     add(button("BtnStop", x, y, WIDE_B, "Stop test",
                "#echo EMPATHY_CMD stop;condump", "Releases the camera and microphone now")); y += ROW
-    add(button("BtnStart", x, y, WIDE_B, "Start EMPATHY Mutation",
+    add(button("BtnStart", x, y, WIDE_B, "Start Temper Mutation",
                "#echo EMPATHY_CMD start;condump;exec empathy_start",
                "Dead Center, LAN co-op listen server, with the selected personality")); y += ROW
     add(button("BtnSetupRoom", x, y, WIDE_B, "In-game setup room (fallback)",
@@ -138,8 +138,8 @@ def main_menu_controls(height, first_focus="BtnPneutral"):
     return (kv("BtnEmpathyDirector", {
         "ControlName": "L4D360HybridButton", "fieldName": "BtnEmpathyDirector", "xpos": 100, "ypos": 376,
         "wide": 180, "tall": 20, "autoResize": 1, "visible": 1, "enabled": 1, "zpos": 8,
-        "labelText": "EMPATHY Director", "tooltiptext": "Test your camera and microphone, choose a Director "
-        "personality and start the EMPATHY mutation", "style": "MainMenuButton",
+        "labelText": "Temper Director", "tooltiptext": "Test your camera and microphone, choose a Director "
+        "personality and start the Temper mutation", "style": "MainMenuButton",
         "command": "FlmEmpathyFlyout", "ActivationType": 1, "navUp": "BtnQuit"})
         + kv("FlmEmpathyFlyout", {
             "ControlName": "FlyoutMenu", "fieldName": "FlmEmpathyFlyout", "visible": 0,

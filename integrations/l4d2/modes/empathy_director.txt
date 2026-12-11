@@ -2,7 +2,7 @@
 {
     "base" "coop"
     "maxplayers" "4"
-    "DisplayTitle" "EMPATHY Director"
+    "DisplayTitle" "Temper Director"
     "Description" "Local affect-aware Director demonstration"
     "Author" "EMPATHY"
 }
